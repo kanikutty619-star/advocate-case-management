@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advocate Case Manager</title>
+<style>
+body{font-family:Arial;background:#f2f4f8;margin:0;padding:20px}
+h1{color:#17365d}
+.card{background:white;padding:18px;margin:12px 0;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:7px 0;box-sizing:border-box}
+button{background:#17365d;color:white;border:0;border-radius:7px}
+</style>
+</head>
+<body>
+<h1>⚖️ Advocate Case Manager</h1>
+<div class="card">
+<h3>Add New Case</h3>
+<input id="number" placeholder="Case Number">
+<input id="client" placeholder="Client Name">
+<select id="type">
+<option>MCOP</option>
+<option>OS</option>
+<option>HMOP</option>
+<option>EP</option>
+<option>Other</option>
+</select>
+<input id="date" type="date">
+<button onclick="addCase()">Save Case</button>
+</div>
+<div class="card">
+<h3>My Cases</h3>
+<div id="cases">No cases added yet.</div>
+</div>
+<script>
+function addCase(){
+let n=document.getElementById('number').value;
+let c=document.getElementById('client').value;
+let t=document.getElementById('type').value;
+let d=document.getElementById('date').value;
+if(!n||!c){alert('Enter case number and client name');return;}
+let data=JSON.parse(localStorage.getItem('cases')||'[]');
+data.push({n,c,t,d});
+localStorage.setItem('cases',JSON.stringify(data));
+showCases();
+}
+function showCases(){
+let data=JSON.parse(localStorage.getItem('cases')||'[]');
+document.getElementById('cases').innerHTML=data.map(x=>
+`<p><b>${x.n}</b> - ${x.c} - ${x.t} - ${x.d}</p>`
+).join('')||'No cases added yet.';
+}
+showCases();
+</script>
+</body>
+</html>
